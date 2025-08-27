@@ -1,0 +1,360 @@
+/* Global styles for all pages */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    background-color: #f8f8f8;
+    width: 640px; /* Mobile dimension */
+    height: 1136px; /* Mobile dimension */
+    margin: 0 auto;
+    padding: 60px 40px 40px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.logo {
+    color: #ff6b35;
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.btn {
+    background-color: #ff6b35;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 18px 40px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%;
+    margin-bottom: 60px;
+}
+
+.btn:hover {
+    background-color: #e55a2b;
+}
+
+.btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #ff6b35;
+    border: 2px solid #ff6b35;
+    margin-bottom: 20px;
+}
+
+.btn-secondary:hover {
+    background-color: #ff6b35;
+    color: white;
+}
+
+.footer {
+    text-align: center;
+    color: #999;
+    font-size: 14px;
+    margin-top: auto;
+    padding-bottom: 40px;
+}
+
+.footer a {
+    color: #00198b;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+.content-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Page 1 specific styles */
+.welcome-title {
+    color: #666;
+    font-size: 48px;
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 80px;
+}
+
+.subtitle {
+    color: #ff6b35;
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 60px;
+}
+
+.phone-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.country-code {
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid #ddd;
+    padding: 15px 10px;
+    font-size: 16px;
+    color: #666;
+    margin-right: 15px;
+    min-width: 80px;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 8px center;
+    background-repeat: no-repeat;
+    background-size: 16px;
+    padding-right: 35px;
+}
+
+.phone-input {
+    flex: 1;
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid #ddd;
+    padding: 15px 10px;
+    font-size: 16px;
+    color: #666;
+}
+
+.phone-input::placeholder {
+    color: #bbb;
+}
+
+.phone-input:focus,
+.country-code:focus {
+    outline: none;
+    border-bottom-color: #ff6b35;
+}
+
+.checkmark {
+    color: #28a745;
+    font-size: 24px;
+    margin-left: 15px;
+    display: none;
+}
+
+.form-section {
+    flex: 1;
+}
+
+/* Page 2 specific styles */
+.registration-title {
+    color: #666;
+    font-size: 36px;
+    font-weight: 300;
+    margin-bottom: 20px;
+}
+
+.description {
+    color: #999;
+    font-size: 16px;
+    font-style: italic;
+    margin-bottom: 50px;
+}
+
+.form-group {
+    margin-bottom: 35px;
+}
+
+.form-label {
+    color: #666;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.form-input {
+    width: 100%;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 18px 20px;
+    font-size: 16px;
+    color: #333;
+    transition: border-color 0.3s;
+}
+
+.form-input::placeholder {
+    color: #bbb;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #ff6b35;
+}
+
+.birthday-container {
+    display: flex;
+    gap: 15px;
+}
+
+.birthday-input {
+    flex: 1;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 18px 20px;
+    font-size: 16px;
+    color: #333;
+    text-align: center;
+    transition: border-color 0.3s;
+}
+
+.birthday-input::placeholder {
+    color: #bbb;
+}
+
+.birthday-input:focus {
+    outline: none;
+    border-color: #ff6b35;
+}
+
+.error-message {
+    color: #ff6b35;
+    font-size: 12px;
+    font-style: italic;
+    margin-top: 8px;
+    display: none;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 60px;
+}
+
+.checkbox {
+    margin-right: 12px;
+    width: 18px;
+    height: 18px;
+    accent-color: #ff6b35;
+}
+
+.checkbox-label {
+    color: #999;
+    font-size: 14px;
+}
+
+/* Page 3 specific styles */
+.profile-title {
+    color: #666;
+    font-size: 36px;
+    font-weight: 300;
+    margin-bottom: 20px;
+}
+
+.profile-subtitle {
+    color: #999;
+    font-size: 16px;
+    font-style: italic;
+    margin-bottom: 50px;
+}
+
+.info-card {
+    background-color: white;
+    border-radius: 15px;
+    padding: 0;
+    margin-bottom: 60px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 30px;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-item:hover {
+    background-color: #fafafa;
+}
+
+.info-label {
+    color: #999;
+    font-size: 15px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.info-value {
+    color: #333;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: right;
+    max-width: 60%;
+    word-break: break-word;
+}
+
+.success-message {
+    background-color: #e8f5e8;
+    border: 1px solid #c3e6c3;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.success-icon {
+    color: #28a745;
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.success-text {
+    color: #28a745;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.success-subtext {
+    color: #666;
+    font-size: 14px;
+}
+
+.profile-section {
+    flex: 1;
+}
+
+.icon {
+    margin-right: 10px;
+    font-size: 18px;
+    color: #ff6b35;
+    width: 20px;
+}
+
+.label-with-icon {
+    display: flex;
+    align-items: center;
+}
+
+.phone-icon::before { content: "📞"; }
+.user-icon::before { content: "🪪"; }
+.email-icon::before { content: "📧"; }
+.birthday-icon::before { content: "🎂"; }

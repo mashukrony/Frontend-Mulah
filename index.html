@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MULAH Loyalty Points</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="logo">MULAH</div>
+    
+    <div class="content-wrapper">
+        <div class="form-section">
+            <div class="welcome-title">Hello,<br>Welcome !</div>
+            <div class="subtitle">Check Your Loyalty Points & Rewards</div>
+            
+            <div class="phone-container">
+                <select class="country-code" id="countryCode">
+                    <option value="+60">+60</option>
+                </select>
+                <input type="text" class="phone-input" id="phoneNumber" placeholder="Enter your mobile number">
+                <span class="checkmark" id="phoneCheckmark">✓</span>
+            </div>
+
+            <button class="btn" id="checkLoyaltyBtn">Check Loyalty Points</button>
+            
+            <div class="footer">
+                Powered by <a href="#">MulahRewards.com</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const phoneInput = document.getElementById('phoneNumber');
+            const checkLoyaltyBtn = document.getElementById('checkLoyaltyBtn');
+            const checkmark = document.getElementById('phoneCheckmark');
+            
+            // Allow only numerical input
+            phoneInput.addEventListener('input', function() {
+                this.value = this.value.replace(/[^0-9]/g, '');
+                
+                // Show checkmark if the number matches the required one
+                if (this.value === '173527250') {
+                    checkmark.style.display = 'inline';
+                } else {
+                    checkmark.style.display = 'none';
+                }
+            });
+            
+            // Check loyalty points button click
+            checkLoyaltyBtn.addEventListener('click', function() {
+                const countryCode = document.getElementById('countryCode').value;
+                const phoneNumber = phoneInput.value;
+                const fullPhoneNumber = countryCode + phoneNumber;
+                
+                // Validate phone number
+                if (!phoneNumber) {
+                    alert('Please enter your mobile number');
+                    return;
+                }
+                
+                // Check if the number is the required one
+                if (phoneNumber !== '173527250') {
+                    alert('This number is not eligible for loyalty points. Please try +60173527250.');
+                    return;
+                }
+                
+                // Store phone number for use in other pages
+                localStorage.setItem('userPhone', fullPhoneNumber);
+                
+                // Redirect to page 2
+                window.location.href = 'registration.html';
+            });
+        });
+    </script>
+</body>
+</html>

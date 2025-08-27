@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MULAH Registration</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="logo">MULAH</div>
+    
+    <div class="content-wrapper">
+        <div class="form-section">
+            <div class="registration-title">Registration</div>
+            <div class="description">Please fill up your details.</div>
+            
+            <div class="form-group">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-input" id="userName" placeholder="Enter Name">
+                <div class="error-message" id="nameError">*Please insert a name.</div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Birthday</label>
+                <div class="birthday-container">
+                    <input type="text" class="birthday-input" id="day" placeholder="DD" maxlength="2">
+                    <input type="text" class="birthday-input" id="month" placeholder="MM" maxlength="2">
+                    <input type="text" class="birthday-input" id="year" placeholder="YYYY" maxlength="4">
+                </div>
+                <div class="error-message" id="birthdayError">*Please insert your birthday.</div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" id="userEmail" placeholder="Email Address">
+                <div class="error-message" id="emailError">*Please insert a valid email address.</div>
+            </div>
+            
+            <div class="checkbox-container">
+                <input type="checkbox" class="checkbox" id="emailConsent">
+                <label class="checkbox-label">No email address</label>
+            </div>
+
+            <button class="btn" id="continueBtn">Continue</button>
+            
+            <div class="footer">
+                Powered by <a href="#">MulahRewards.com</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const nameInput = document.getElementById('userName');
+            const dayInput = document.getElementById('day');
+            const monthInput = document.getElementById('month');
+            const yearInput = document.getElementById('year');
+            const emailInput = document.getElementById('userEmail');
+            const emailConsent = document.getElementById('emailConsent');
+            const continueBtn = document.getElementById('continueBtn');
+            
+            // Allow only numerical input for birthday fields
+            [dayInput, monthInput, yearInput].forEach(input => {
+                input.addEventListener('input', function() {
+                    this.value = this.value.replace(/[^0-9]/g, '');
+                });
+            });
+            
+            // Handle email consent checkbox
+            emailConsent.addEventListener('change', function() {
+                if (this.checked) {
+                    emailInput.disabled = true;
+                    emailInput.value = '';
+                } else {
+                    emailInput.disabled = false;
+                }
+            });
+            
+            // Validate and submit form
+            continueBtn.addEventListener('click', function() {
+                let isValid = true;
+                
+                // Validate name
+                if (!nameInput.value.trim()) {
+                    document.getElementById('nameError').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('nameError').style.display = 'none';
+                }
+                
+                // Validate birthday
+                const day = dayInput.value;
+                const month = monthInput.value;
+                const year = yearInput.value;
+                
+                if (!day || !month || !year || day.length !== 2 || month.length !== 2 || year.length !== 4) {
+                    document.getElementById('birthdayError').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('birthdayError').style.display = 'none';
+                }
+                
+                // Validate email (only if consent is not checked)
+                if (!emailConsent.checked && !emailInput.value) {
+                    document.getElementById('emailError').style.display = 'block';
+                    isValid = false;
+                } else if (!emailConsent.checked && !isValidEmail(emailInput.value)) {
+                    document.getElementById('emailError').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('emailError').style.display = 'none';
+                }
+                
+                if (isValid) {
+                    // Store user data for use in page 3
+                    localStorage.setItem('userName', nameInput.value.trim());
+                    localStorage.setItem('userBirthday', `${day}/${month}/${year}`);
+                    localStorage.setItem('userEmail', emailConsent.checked ? 'No email provided' : emailInput.value);
+                    
+                    // Redirect to page 3
+                    window.location.href = 'profile.html';
+                }
+            });
+            
+            // Email validation function
+            function isValidEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+        });
+    </script>
+</body>
+</html>

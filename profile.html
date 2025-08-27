@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MULAH Profile</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="logo">MULAH</div>
+    
+    <div class="content-wrapper">
+        <div class="profile-section">
+            <div class="profile-title">Your Profile</div>
+            <div class="profile-subtitle">Here are your registered details.</div>
+            
+            <div class="success-message">
+                <div class="success-icon">✓</div>
+                <div class="success-text">Registration Complete!</div>
+                <div class="success-subtext">Your loyalty account has been successfully created.</div>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-item">
+                    <div class="label-with-icon">
+                        <span class="icon phone-icon"></span>
+                        <span class="info-label">Phone Number</span>
+                    </div>
+                    <span class="info-value" id="displayPhone"></span>
+                </div>
+                <div class="info-item">
+                    <div class="label-with-icon">
+                        <span class="icon user-icon"></span>
+                        <span class="info-label">Name</span>
+                    </div>
+                    <span class="info-value" id="displayName"></span>
+                </div>
+                <div class="info-item">
+                    <div class="label-with-icon">
+                        <span class="icon email-icon"></span>
+                        <span class="info-label">Email</span>
+                    </div>
+                    <span class="info-value" id="displayEmail"></span>
+                </div>
+                <div class="info-item">
+                    <div class="label-with-icon">
+                        <span class="icon birthday-icon"></span>
+                        <span class="info-label">Birthday</span>
+                    </div>
+                    <span class="info-value" id="displayBirthday"></span>
+                </div>
+            </div>
+        </div>
+        
+        <button class="btn btn-secondary" id="editProfileBtn">Edit Profile</button>
+        <button class="btn" id="startOverBtn">Start Over</button>
+        
+        <div class="footer">
+            Powered by <a href="#">MulahRewards.com</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Display user data from localStorage
+            document.getElementById('displayPhone').textContent = localStorage.getItem('userPhone') || '+60 173527250';
+            document.getElementById('displayName').textContent = localStorage.getItem('userName') || 'John Doe';
+            document.getElementById('displayEmail').textContent = localStorage.getItem('userEmail') || 'john.doe@email.com';
+            document.getElementById('displayBirthday').textContent = localStorage.getItem('userBirthday') || '15/03/1990';
+            
+            // Edit profile button
+            document.getElementById('editProfileBtn').addEventListener('click', function() {
+                // Redirect to page 2 to edit details
+                window.location.href = 'registration.html';
+            });
+            
+            // Start over button
+            document.getElementById('startOverBtn').addEventListener('click', function() {
+                // Clear stored data and redirect to page 1
+                localStorage.removeItem('userPhone');
+                localStorage.removeItem('userName');
+                localStorage.removeItem('userEmail');
+                localStorage.removeItem('userBirthday');
+                window.location.href = 'index.html';
+            });
+        });
+    </script>
+</body>
+</html>
